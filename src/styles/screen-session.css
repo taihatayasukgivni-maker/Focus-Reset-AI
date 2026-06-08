@@ -1,0 +1,132 @@
+/**
+ * screen-session.css — Guided Session screen styles
+ *
+ * Targets `.session-screen` and its children.
+ *
+ * Key requirements:
+ *   - Large timer: font-size clamp(3rem, 10vw, 5rem)
+ *   - Activity name as h2
+ *   - No animated elements while body.session-active (guard in global.css)
+ *   - All primary controls visible without scrolling at ≥ 1024px (Req 5.3)
+ *
+ * Requirements: 5.1, 5.2, 5.3, 5.4
+ */
+
+/* =========================================================================
+   Root section
+   ========================================================================= */
+
+.session-screen {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding-top: var(--space-12);
+  padding-bottom: var(--space-12);
+  gap: var(--space-6);
+}
+
+/* =========================================================================
+   Activity name — prominent h2
+   ========================================================================= */
+
+.session-screen h2 {
+  font-size: var(--font-size-2xl);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-text);
+  margin-bottom: 0;
+  /* Prevent overflow */
+  overflow-wrap: break-word;
+  word-break: break-word;
+  max-width: 100%;
+}
+
+/* =========================================================================
+   Activity description
+   ========================================================================= */
+
+.session-description {
+  font-size: var(--font-size-lg);
+  color: var(--color-text-muted);
+  line-height: var(--line-height-loose);
+  margin-bottom: 0;
+  max-width: 36ch;
+  overflow-wrap: break-word;
+  word-break: break-word;
+}
+
+/* =========================================================================
+   Timer region
+   ========================================================================= */
+
+.session-timer-region {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+/* =========================================================================
+   Timer display — large, calm, readable
+   ========================================================================= */
+
+.session-timer-display {
+  font-size: var(--font-size-timer); /* clamp(3rem, 10vw, 5rem) from tokens.css */
+  font-weight: var(--font-weight-bold);
+  letter-spacing: 0.05em;
+  color: var(--color-accent-1);
+  margin-bottom: 0;
+  /* monospace digits for stable width as numbers change */
+  font-variant-numeric: tabular-nums;
+  /* Prevent overflow at very small viewports */
+  overflow-wrap: break-word;
+  word-break: break-all;
+}
+
+/* =========================================================================
+   Progress label — "Activity N of M"
+   ========================================================================= */
+
+.session-progress {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-muted);
+  margin-bottom: 0;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+
+/* =========================================================================
+   Quit button — clearly destructive secondary action
+   ========================================================================= */
+
+.session-quit-btn {
+  background-color: var(--color-surface);
+  color: var(--color-text-muted);
+  border: 1px solid var(--color-border);
+  font-size: var(--font-size-sm);
+  padding: var(--space-2) var(--space-5);
+  margin-top: var(--space-4);
+}
+
+.session-quit-btn:hover {
+  background-color: var(--color-surface-hover);
+  color: var(--color-text);
+  border-color: var(--color-error);
+}
+
+/* =========================================================================
+   Responsive adjustments
+   ========================================================================= */
+
+@media (max-width: 480px) {
+  .session-screen {
+    padding-top: var(--space-8);
+    gap: var(--space-4);
+  }
+
+  .session-quit-btn {
+    width: 100%;
+  }
+}
+
+/* At ≥ 1024px all elements fit without scrolling due to flex column + centred layout */

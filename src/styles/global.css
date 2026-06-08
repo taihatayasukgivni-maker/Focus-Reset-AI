@@ -1,0 +1,351 @@
+/**
+ * global.css — Base reset, body, layout, shared components
+ *
+ * Covers:
+ *   - Box-model reset
+ *   - Body / page background
+ *   - .container layout (max-width 640px, horizontally centred)
+ *   - Shared typography
+ *   - Buttons (primary + secondary)
+ *   - Form elements (labels, inputs, textarea, select)
+ *   - .field-group and .field-error
+ *   - .error-banner
+ *   - .spinner + @keyframes
+ *   - Loading screen helpers
+ *   - :focus-visible outlines (Req 5.4)
+ *   - Interactive controls get pointer cursor (Req 5.4)
+ *   - session-active guard: no animations while session is live (Req 5.2)
+ *
+ * Requirements: 5.1, 5.2, 5.3, 5.4
+ */
+
+/* =========================================================================
+   1. Box-model reset
+   ========================================================================= */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* =========================================================================
+   2. Root / body
+   ========================================================================= */
+
+html {
+  font-size: 100%; /* preserve user's browser font-size preference */
+  -webkit-text-size-adjust: 100%;
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-family);
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-normal);
+  line-height: var(--line-height-base);
+  min-height: 100dvh;
+  /* Prevent horizontal overflow at all viewports ≥ 320px (Req 5.3) */
+  overflow-x: hidden;
+}
+
+/* =========================================================================
+   3. Container layout — works at all widths, no horizontal scroll (Req 5.3)
+   ========================================================================= */
+
+#app {
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+}
+
+.screen {
+  width: 100%;
+  max-width: var(--container-max-width);
+  margin: 0 auto;
+  padding: var(--container-padding);
+  /* At ≥ 1024px the screen renders well within a centred column */
+}
+
+/* =========================================================================
+   4. Typography
+   ========================================================================= */
+
+h1 {
+  font-size: var(--font-size-2xl);
+  font-weight: var(--font-weight-bold);
+  line-height: var(--line-height-tight);
+  color: var(--color-text);
+  margin-bottom: var(--space-6);
+}
+
+h2 {
+  font-size: var(--font-size-xl);
+  font-weight: var(--font-weight-medium);
+  line-height: var(--line-height-tight);
+  color: var(--color-text);
+  margin-bottom: var(--space-3);
+}
+
+p {
+  margin-bottom: var(--space-4);
+  /* Prevent text overflow (Req 5.3) */
+  overflow-wrap: break-word;
+  word-break: break-word;
+}
+
+blockquote {
+  overflow-wrap: break-word;
+  word-break: break-word;
+}
+
+/* =========================================================================
+   5. Focus styles — visible for keyboard navigation (Req 5.4)
+   ========================================================================= */
+
+:focus-visible {
+  outline: 2px solid var(--color-border-focus);
+  outline-offset: 3px;
+  border-radius: var(--radius-sm);
+}
+
+/* Remove default outline when :focus-visible handles it */
+:focus:not(:focus-visible) {
+  outline: none;
+}
+
+/* =========================================================================
+   6. Interactive controls — pointer cursor (Req 5.4)
+   ========================================================================= */
+
+button,
+select,
+[role="button"],
+label[for],
+a {
+  cursor: pointer;
+}
+
+/* =========================================================================
+   7. Buttons
+   ========================================================================= */
+
+button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  padding: var(--space-3) var(--space-6);
+  border: none;
+  border-radius: var(--radius-md);
+  font-family: var(--font-family);
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-medium);
+  line-height: 1;
+  cursor: pointer;
+  transition: background-color var(--transition-fast),
+              box-shadow var(--transition-fast);
+  white-space: nowrap;
+  /* Prevent text overflow inside buttons */
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Primary button — used for main submit actions */
+button[type="submit"],
+button.btn-primary {
+  background-color: var(--color-accent-1);
+  color: var(--color-text-on-accent);
+}
+
+button[type="submit"]:hover,
+button.btn-primary:hover {
+  background-color: var(--color-accent-1-hover);
+}
+
+button[type="submit"]:focus-visible,
+button.btn-primary:focus-visible {
+  outline-color: var(--color-accent-1);
+}
+
+/* Secondary / neutral button */
+button[type="button"],
+button.btn-secondary {
+  background-color: var(--color-surface);
+  color: var(--color-text);
+  border: 1px solid var(--color-border);
+}
+
+button[type="button"]:hover,
+button.btn-secondary:hover {
+  background-color: var(--color-surface-hover);
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* =========================================================================
+   8. Forms — labels, inputs, textarea, select
+   ========================================================================= */
+
+.field-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin-bottom: var(--space-5);
+}
+
+label {
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-text);
+  cursor: pointer;
+}
+
+textarea,
+input[type="text"],
+input[type="number"],
+select {
+  width: 100%;
+  padding: var(--space-3) var(--space-4);
+  background-color: var(--color-surface);
+  color: var(--color-text);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  font-family: var(--font-family);
+  font-size: var(--font-size-base);
+  line-height: var(--line-height-base);
+  transition: border-color var(--transition-fast),
+              box-shadow var(--transition-fast);
+  /* Prevent horizontal overflow (Req 5.3) */
+  max-width: 100%;
+}
+
+textarea:focus,
+input:focus,
+select:focus {
+  border-color: var(--color-border-focus);
+  outline: none;
+  box-shadow: 0 0 0 3px hsl(210 30% 55% / 0.25);
+}
+
+textarea:focus-visible,
+input:focus-visible,
+select:focus-visible {
+  outline: 2px solid var(--color-border-focus);
+  outline-offset: 2px;
+}
+
+textarea[aria-invalid="true"],
+input[aria-invalid="true"],
+select[aria-invalid="true"] {
+  border-color: var(--color-error);
+}
+
+textarea {
+  resize: vertical;
+  min-height: 6rem;
+}
+
+select {
+  appearance: none;
+  -webkit-appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23555' stroke-width='2'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right var(--space-3) center;
+  padding-right: var(--space-8);
+}
+
+/* =========================================================================
+   9. Field errors
+   ========================================================================= */
+
+.field-error {
+  font-size: var(--font-size-sm);
+  color: var(--color-error);
+  margin-bottom: 0;
+}
+
+.field-error[hidden] {
+  display: none;
+}
+
+/* =========================================================================
+   10. Error banner
+   ========================================================================= */
+
+.error-banner {
+  background-color: var(--color-error-bg);
+  color: var(--color-error);
+  border: 1px solid var(--color-error);
+  border-radius: var(--radius-md);
+  padding: var(--space-3) var(--space-4);
+  margin-bottom: var(--space-6);
+  font-size: var(--font-size-sm);
+  overflow-wrap: break-word;
+  word-break: break-word;
+}
+
+/* =========================================================================
+   11. Spinner + keyframes
+   ========================================================================= */
+
+.spinner {
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: var(--radius-full);
+  border: 3px solid var(--color-surface-hover);
+  border-top-color: var(--color-accent-1);
+  animation: spin 0.8s linear infinite;
+  margin: 0 auto var(--space-4);
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* Session-active guard — suppress spinner animation while session is live (Req 5.2) */
+body.session-active .spinner {
+  animation: none;
+}
+
+/* =========================================================================
+   12. Loading screens
+   ========================================================================= */
+
+.plan-loading-screen,
+.summary-loading-screen {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 60dvh;
+  text-align: center;
+}
+
+.loading-message {
+  color: var(--color-text-muted);
+  font-size: var(--font-size-lg);
+  margin-bottom: 0;
+}
+
+/* =========================================================================
+   13. Responsive — all widths ≥ 320px (Req 5.3)
+   ========================================================================= */
+
+@media (max-width: 400px) {
+  :root {
+    --font-size-2xl: 1.5rem;
+    --font-size-xl:  1.25rem;
+  }
+
+  button {
+    width: 100%;
+  }
+}

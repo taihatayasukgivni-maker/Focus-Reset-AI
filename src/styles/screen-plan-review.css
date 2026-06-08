@@ -1,0 +1,117 @@
+/**
+ * screen-plan-review.css — Plan Review screen styles
+ *
+ * Targets the `section[aria-labelledby="plan-review-heading"]` element
+ * rendered by planReview.ts.
+ *
+ * Requirements: 5.1, 5.3, 5.4
+ */
+
+/* =========================================================================
+   Root section
+   ========================================================================= */
+
+section[aria-labelledby="plan-review-heading"] {
+  padding-top: var(--space-8);
+  padding-bottom: var(--space-12);
+  max-width: var(--container-max-width);
+  margin: 0 auto;
+  padding-left: var(--container-padding);
+  padding-right: var(--container-padding);
+  width: 100%;
+}
+
+/* =========================================================================
+   Activity list
+   ========================================================================= */
+
+section[aria-labelledby="plan-review-heading"] ol {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  margin-bottom: var(--space-6);
+  /* Prevent overflow on narrow viewports */
+  overflow-x: hidden;
+}
+
+section[aria-labelledby="plan-review-heading"] li {
+  /* No additional styles needed — article handles the card */
+}
+
+/* =========================================================================
+   Activity card
+   ========================================================================= */
+
+section[aria-labelledby="plan-review-heading"] article {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: var(--space-5);
+  box-shadow: var(--shadow-sm);
+  /* Prevent text overflow inside cards */
+  overflow-wrap: break-word;
+  word-break: break-word;
+}
+
+section[aria-labelledby="plan-review-heading"] article h2 {
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-text);
+  margin-bottom: var(--space-2);
+}
+
+section[aria-labelledby="plan-review-heading"] article p {
+  margin-bottom: var(--space-2);
+  color: var(--color-text-muted);
+  font-size: var(--font-size-sm);
+}
+
+section[aria-labelledby="plan-review-heading"] article p:last-child {
+  margin-bottom: 0;
+  color: var(--color-accent-2);
+  font-weight: var(--font-weight-medium);
+  font-size: var(--font-size-sm);
+}
+
+/* =========================================================================
+   Total duration summary
+   ========================================================================= */
+
+section[aria-labelledby="plan-review-heading"] > p {
+  color: var(--color-text-muted);
+  font-size: var(--font-size-sm);
+  margin-bottom: var(--space-6);
+}
+
+/* =========================================================================
+   Action buttons group
+   ========================================================================= */
+
+section[aria-labelledby="plan-review-heading"] [role="group"] {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  align-items: center;
+}
+
+/* "Start Session" is the confirm button — style as primary */
+section[aria-labelledby="plan-review-heading"] [role="group"] button:first-child {
+  background-color: var(--color-accent-1);
+  color: var(--color-text-on-accent);
+  border: none;
+}
+
+section[aria-labelledby="plan-review-heading"] [role="group"] button:first-child:hover {
+  background-color: var(--color-accent-1-hover);
+}
+
+@media (max-width: 480px) {
+  section[aria-labelledby="plan-review-heading"] [role="group"] {
+    flex-direction: column;
+  }
+
+  section[aria-labelledby="plan-review-heading"] [role="group"] button {
+    width: 100%;
+  }
+}

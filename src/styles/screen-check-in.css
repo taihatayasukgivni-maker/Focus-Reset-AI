@@ -1,0 +1,67 @@
+/**
+ * screen-check-in.css — Check-in screen styles
+ *
+ * Targets `.screen--check-in` and its children.
+ *
+ * Requirements: 5.1, 5.3, 5.4
+ */
+
+/* =========================================================================
+   Root section
+   ========================================================================= */
+
+.screen--check-in {
+  padding-top: var(--space-10);
+  padding-bottom: var(--space-12);
+}
+
+/* =========================================================================
+   Heading
+   ========================================================================= */
+
+.screen--check-in h1 {
+  text-align: center;
+  margin-bottom: var(--space-8);
+}
+
+/* =========================================================================
+   Form layout
+   ========================================================================= */
+
+.screen--check-in form {
+  display: flex;
+  flex-direction: column;
+  gap: 0; /* gaps handled by .field-group margin-bottom */
+}
+
+/* =========================================================================
+   Mood textarea — allow comfortable multi-line input
+   ========================================================================= */
+
+.screen--check-in textarea#mood {
+  min-height: 7rem;
+}
+
+/* =========================================================================
+   Submit button — full-width on mobile, natural width on desktop
+   ========================================================================= */
+
+.screen--check-in button[type="submit"] {
+  align-self: flex-start;
+  min-width: 10rem;
+}
+
+@media (max-width: 480px) {
+  .screen--check-in button[type="submit"] {
+    align-self: stretch;
+    width: 100%;
+  }
+}
+
+/* =========================================================================
+   Error banner — already styled in global.css, just add top spacing here
+   ========================================================================= */
+
+.screen--check-in .error-banner {
+  margin-top: var(--space-4);
+}
